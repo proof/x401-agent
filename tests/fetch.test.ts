@@ -198,6 +198,22 @@ test("a PROOF-RESULT on the retry rejects with the verifier's error object at an
   }
 });
 
+test("a PROOF-RESULT without an error member on the retry is returned", async () => {
+  const accepted = new Response("ok", {
+    status: 200,
+    headers: { [HEADER.PROOF_RESULT]: base64url({ accepted: true }) },
+  });
+  const { fetch } = recordingFetch(challenge(), accepted);
+
+  const response = await withX401Fetch(
+    fetch,
+    recordingWallet().presenter,
+  )(URL_);
+
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), "ok");
+});
+
 test("a fresh PROOF-REQUEST on the retry is returned without another attempt", async () => {
   const { fetch, requests } = recordingFetch(challenge(), challenge());
 
