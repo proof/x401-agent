@@ -44,7 +44,7 @@
   },
   "dependencies": {
     "@proof.com/proof-vc-common": "^0.7.0",
-    "@proof.com/x401-node": "^0.3.3"
+    "@proof.com/x401-node": "^0.4.0"
   },
   "devDependencies": {
     "@types/node": "^24.13.2",
